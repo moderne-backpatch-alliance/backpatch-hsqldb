@@ -32,7 +32,7 @@
 package org.hsqldb.auth;
 
 /**
- * N.b. AuthFunctionBeans are NOT directly usable as HyperSQL Authentication
+ * AuthFunctionBeans are NOT directly usable as HyperSQL Authentication
  * Function methods, they are POJO beans to be managed by AuthBeanMultiplexer
  * (which does have a real HyperSQL Authentication Function static method).
  *
