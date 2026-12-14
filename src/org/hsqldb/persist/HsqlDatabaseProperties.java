@@ -55,7 +55,7 @@ public class HsqlDatabaseProperties extends HsqlProperties {
         "hsqldb.method_class_names";
     public static final String textdb_allow_full_path =
         "textdb.allow_full_path";
-    private static HashSet accessibleJavaMethodNames;
+    private static final HashSet accessibleJavaMethodNames = new HashSet();
     private static boolean allowFullPath;
 
     static {
@@ -63,7 +63,6 @@ public class HsqlDatabaseProperties extends HsqlProperties {
             String prop = System.getProperty(hsqldb_method_class_names);
 
             if (prop != null) {
-                accessibleJavaMethodNames = new HashSet();
 
                 String[] names = StringUtil.split(prop, ";");
 
@@ -84,7 +83,7 @@ public class HsqlDatabaseProperties extends HsqlProperties {
 
     /**
      * If the system property "hsqldb.method_class_names" is not set, then
-     * static methods of all available Java classes can be accessed as functions
+     * static methods of available Java classes cannot be accessed as functions
      * in HSQLDB. If the property is set, then only the list of semicolon
      * separated method names becomes accessible. An empty property value means
      * no class is accessible.<p>
@@ -96,10 +95,6 @@ public class HsqlDatabaseProperties extends HsqlProperties {
      * All methods of java.lang.Math are always accessible.
      */
     public static boolean supportsJavaMethod(String name) {
-
-        if (accessibleJavaMethodNames == null) {
-            return true;
-        }
 
         if (name.startsWith("java.lang.Math.")) {
             return true;
